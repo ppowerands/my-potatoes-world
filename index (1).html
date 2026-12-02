@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff6e6">
+<title>Potato’s World 🥔</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff6e6;--peach:#ffd9b8;--butter:#ffe9a3;--blush:#ffc9d6;--sage:#c9e0c0;--ink:#5b3d2b;--sh:0 6px 0 rgba(138,90,59,.15),0 10px 24px rgba(138,90,59,.12)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--cream);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-weight:700;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+h1,h2,h3,.btn,.place{font-family:"Baloo 2",Nunito,sans-serif;margin:0}
+p{line-height:1.5}
+#bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 15% 8%,#ffe9a3 0,transparent 45%),radial-gradient(circle at 92% 92%,#ffc9d6 0,transparent 45%),var(--cream)}
+.fl{position:absolute;bottom:-40px;opacity:.5;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
+#top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;transition:transform .3s}
+#top.hide{transform:translateY(-130%)}
+#ttl{font-family:"Baloo 2";font-size:1.1rem;font-weight:800}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:calc(env(safe-area-inset-top) + 64px) 16px calc(env(safe-area-inset-bottom) + 30px);text-align:center;opacity:0;visibility:hidden;pointer-events:none;transform:translateX(40px) scale(.98);transition:opacity .35s,transform .35s,visibility .35s}
+.screen.on{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+#welcome{display:flex;flex-direction:column;justify-content:center;padding-top:30px}
+.wrap{max-width:480px;margin:0 auto;width:100%}
+.btn{border:0;background:var(--butter);color:var(--ink);font-size:1.15rem;font-weight:800;padding:12px 22px;min-height:54px;border-radius:999px;box-shadow:var(--sh);cursor:pointer;transition:transform .12s}
+.btn:active{transform:translateY(3px) scale(.96)}
+.btn.small{min-height:44px;padding:6px 16px;font-size:1rem;background:#fff}
+.pink{background:var(--blush)}.sage{background:var(--sage)}.peach{background:var(--peach)}
+.btn:disabled{opacity:.65}
+.wide{width:100%;margin-top:14px}
+.pulse:not(:disabled){animation:beat 1.2s infinite}
+.card{background:#fffdf7;border-radius:28px;padding:18px;box-shadow:var(--sh);margin:14px 0}
+.bubble{background:#fff;border-radius:22px;padding:12px 16px;box-shadow:var(--sh);display:inline-block;max-width:94%;font-size:1.05rem;line-height:1.4;margin:10px 0}
+.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.07)}100%{transform:none;opacity:1}}
+@keyframes beat{50%{transform:scale(1.07)}}
+@keyframes fade{to{opacity:1}}
+.potato{width:min(56vw,220px);height:auto;display:block;margin:0 auto;cursor:pointer}
+.potato .body,.hb,.potato .eyes{transform-box:fill-box}
+.potato .body{transform-origin:50% 100%;animation:idle 3.2s ease-in-out infinite}
+.potato .eyes{transform-origin:center;animation:blink 4.2s infinite}
+.blush{animation:bl 3s infinite}
+.hb{transform-origin:center;animation:beat 1s infinite}
+.potato.sq .body{animation:squish .5s}
+@keyframes idle{50%{transform:rotate(2.5deg) translateY(-5px)}0%,100%{transform:rotate(-2.5deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes bl{50%{opacity:.45}}
+@keyframes squish{30%{transform:scale(1.2,.7)}60%{transform:scale(.9,1.15) translateY(-16px)}100%{transform:none}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.place{border:0;border-radius:28px;padding:14px 6px;min-height:132px;box-shadow:var(--sh);color:var(--ink);font-size:1.1rem;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;animation:bob 3s ease-in-out infinite;cursor:pointer;line-height:1.1}
+.place:nth-child(even){animation-delay:-1.5s}
+.place span{font-size:46px}.place small{font-family:Nunito;font-size:.8rem;opacity:.75}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ing{font-size:1.8rem;width:68px;padding:0}
+#plots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.plot{aspect-ratio:1;border:0;border-radius:22px;background:#dcb98f;box-shadow:inset 0 -6px 0 rgba(0,0,0,.1);font-size:40px;padding:0}
+.gr{display:block;animation:grow .6s both}
+.rd{animation:grow .6s both,wig 1.4s .6s infinite}
+@keyframes grow{from{transform:scale(0)}70%{transform:scale(1.25)}to{transform:scale(1)}}
+@keyframes wig{50%{transform:rotate(12deg)}}
+#stage{position:relative;width:min(56vw,220px);margin:6px auto 16px}
+.slot{position:absolute;left:0;right:0;text-align:center;font-style:normal;line-height:1;pointer-events:none}
+#s-head{top:-12%;font-size:62px}#s-face{top:41%;font-size:60px}#s-neck{top:68%;font-size:50px}
+.ing.on{outline:4px solid var(--blush)}
+.bar{display:flex;justify-content:space-between;font-family:"Baloo 2";font-size:1.2rem;padding:0 6px}
+#arena{position:relative;height:min(58dvh,500px);border-radius:28px;overflow:hidden;box-shadow:var(--sh);background:linear-gradient(#d9ecff,#fff3d6);margin:8px 0;touch-action:manipulation}
+.ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}.ov .btn{pointer-events:auto}
+.cm{position:absolute;bottom:2px;left:0;right:0;pointer-events:none}.cm .potato{width:84px}
+.sp{position:absolute;top:-70px;border:0;background:none;font-size:46px;padding:8px;line-height:1;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(calc(var(--h)*1px + 90px))}}
+.ans{display:block;width:100%;margin-top:12px;font-size:1.05rem}
+#note{padding:22px 20px}#note p{opacity:0;animation:fade .8s forwards}.sig{font-family:"Baloo 2";font-size:1.2rem}
+.pf{position:fixed;z-index:50;pointer-events:none;font-size:22px;margin:-11px 0 0 -11px;animation:pf .9s ease-out forwards}
+@keyframes pf{to{transform:translate(var(--dx),var(--dy)) scale(.4) rotate(120deg);opacity:0}}
+.cf{position:fixed;top:-14px;width:10px;height:14px;border-radius:3px;z-index:60;pointer-events:none;animation:cf linear forwards}
+@keyframes cf{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){.fl,.potato .body,.potato .eyes,.place{animation:none}}
+</style></head>
+<body>
+<div id="bg"></div>
+<header id="top" class="hide"><button class="btn small" data-go="home">🏠 Home</button><span id="ttl"></span></header>
+<main id="app">
+
+<section id="welcome" class="screen on"><div class="wrap">
+<div data-m></div><div class="bubble say">Hi {name}! 💛</div>
+<h1 style="font-size:2.2rem;margin:6px 0">Potato’s World</h1>
+<p id="wline"></p>
+<button class="btn pulse" data-go="home" style="font-size:1.3rem;padding:14px 30px">Enter Potato’s World ✨</button>
+</div></section>
+
+<section id="home" class="screen"><div class="wrap">
+<div data-m></div><div class="bubble say">Where to, {name}?</div>
+<div class="grid">
+<button class="place" style="background:var(--butter)" data-go="kitchen"><span>🍳</span>Potato’s Kitchen<small>cook me up!</small></button>
+<button class="place" style="background:var(--sage)" data-go="garden"><span>🌱</span>Potato’s Garden<small>plant &amp; pick</small></button>
+<button class="place" style="background:var(--blush)" data-go="closet"><span>👒</span>Dress-Up Closet<small>style me!</small></button>
+<button class="place" style="background:var(--peach)" data-go="surprise"><span>🎁</span>Surprise Box<small>fortunes &amp; hugs</small></button>
+<button class="place" style="background:#d9ecff" data-go="catch"><span>🧺</span>Catch the Potato<small>mini game</small></button>
+<button class="place" style="background:#fff0b8" data-go="quiz"><span>🥔</span>Which Potato?<small>mini quiz</small></button>
+</div>
+<button class="btn pink wide" id="lock" data-go="final"></button>
+</div></section>
+
+<section id="kitchen" class="screen"><div class="wrap">
+<div data-m></div><div class="bubble say">Let’s cook, chef {name}!</div>
+<div class="card" id="dish"></div><p id="potl" style="font-size:1.6rem;margin:0 0 8px"></p>
+<div class="row" id="ings"></div>
+<button class="btn sage wide" id="reset">🧽 New pot</button>
+</div></section>
+
+<section id="garden" class="screen"><div class="wrap">
+<h2>Potato’s Garden 🌱</h2><p>Tap soil to plant. Tap a grown potato to pick a surprise!</p>
+<div class="bubble" id="gcomp">Compliments found: <span id="gcount">0/12</span></div>
+<div id="plots"></div>
+</div></section>
+
+<section id="closet" class="screen"><div class="wrap">
+<h2>Dress-Up Closet 👒</h2>
+<div class="bubble say">Style me, {name}! Tap an item.</div>
+<div id="stage"><div data-m></div><i class="slot" id="s-head"></i><i class="slot" id="s-face"></i><i class="slot" id="s-neck"></i></div>
+<div class="row" id="items"></div>
+<div class="row" style="margin-top:16px"><button class="btn pink" id="rand">🎲 Surprise outfit</button><button class="btn sage" id="clr">🧽 Undress</button></div>
+</div></section>
+
+<section id="surprise" class="screen"><div class="wrap">
+<h2>Surprise Box 🎁</h2>
+<button class="btn wide" id="fortune">🥠 Potato Fortune Cookie</button>
+<button class="btn pink wide" id="sad">🫂 Open when you’re sad</button>
+<div class="card pop" id="sbox" style="display:none;font-size:1.15rem"></div>
+</div></section>
+
+<section id="catch" class="screen"><div class="wrap">
+<h2>Catch the Potato 🧺</h2>
+<div class="bar"><span>Score: <b id="sc">0</b></span><span>⏱ <b id="tm">30</b></span></div>
+<div id="arena"><div class="ov"><button class="btn" id="cstart">Start!</button></div><div class="cm" data-m></div></div>
+<div class="bubble say">Tap the falling potatoes! 🍠 = 3 points</div>
+</div></section>
+
+<section id="quiz" class="screen"><div class="wrap"><h2>Which Potato Are You?</h2><div id="qbox"></div></div></section>
+
+<section id="final" class="screen"><div class="wrap">
+<div data-m="hug"></div><div class="bubble say">This one’s from the heart 💛</div>
+<div class="card" id="note"></div>
+<button class="btn pink" id="more">🎉 More confetti</button>
+</div></section>
+
+</main>
+<script>
+/* ============ EDIT ME ============
+   Everything personal lives in CONFIG. Change the text between quotes.
+   {name} is replaced by herName automatically.
+   Add/remove items in any [ ] list freely (keep commas between items). */
+const CONFIG={
+ herName:"Potato",
+ unlockAfter:3, // how many places she must explore to unlock the Special Message
+ welcomeLine:"I made you a tiny world, just because you’re my best friend.",
+ reactions:["Hehe, that tickles! 🥔","Boop! Right on the nose!","I’m blushing 😳","Hi {name}! 💛","Squish squish!","You’re my favorite human!","Again, again! ✨","Mash me gently, please!"],
+ // 12 sweet reasons (shown when she picks a potato in the garden)
+ compliments:["You make every day funnier. 😂","You’re the safest place for my secrets. 🤫","You are the Best Potato. 💛","You show up, always. Like when I need to talk to youuuuuuuu!","You’re braver than you think. 🦁","You make boring things feel like adventures.","You’re beautiful inside and out. 🌸","You remember the little things about me.","Like my birthday that i had to say again! ✏️","Sha i love you to the moon and back✏️","Life is softer with you in it. 🧈","I’m so lucky you’re my person. 🥹"],
+ fortunes:["A snack is in your near future. 🍟","You will soon laugh at something no one else finds funny.","Someone is thinking of you right now. (It’s me.)","Today you are 100% unmashable. 💪","A great hug is headed your way. 🤗","You will win an argument with a potato. Easy.","Add your own silly fortune here ✨"],
+ sadMessages:["Hey Aminatuu my potato. Breathe. You’re allowed to have a rough day. I’m still your friend, still proud of you, and I’m sending you the biggest potato hug. 🥔🤗","Even potatoes get bruised sometimes, and they’re still delicious and loved. You’re loved. Go get a snack, then call me. 💛","Bad day? Plot twist: you have a best friend who thinks you’re the best. YOU ARE MY WORLD BEST!"],
+ // Dress-up closet. slot is "head", "face" or "neck". Add your own emoji + funny line!
+ closet:[
+  {slot:"head",e:"👑",line:"Royalty. Bow down to Queen {name}! 👑"},
+  {slot:"head",e:"🎩",line:"Very fancy. Shall we have tea?"},
+  {slot:"head",e:"🎀",line:"Bow = instant cuteness +100."},
+  {slot:"head",e:"🧢",line:"Sporty potato, ready to run!"},
+  {slot:"head",e:"🌸",line:"Spring is blooming on my head."},
+  {slot:"face",e:"🕶️",line:"Too cool for the kitchen."},
+  {slot:"face",e:"👓",line:"Smart potato mode: activated."},
+  {slot:"neck",e:"🧣",line:"Cozy mode: activated."},
+  {slot:"neck",e:"🏅",line:"Gold medal for World’s Best Friend!"},
+  {slot:"neck",e:"🦋",line:"A butterfly landed on me. I’m magical now."}],
+ dishes:[ // need = ingredients required; more specific dishes win
+  {need:["🧈","🥛"],name:"Mashed Potato Cloud",emoji:"☁️",line:"Fluffy, dreamy, and 90% butter. Just like your heart."},
+  {need:["🧀","🥓"],name:"Loaded Baked Potato",emoji:"🔥",line:"Absolutely stacked. A true main character."},
+  {need:["🧄","🧈"],name:"Garlic Butter Smash",emoji:"🧄",line:"Smells amazing. Your friends will follow you home."},
+  {need:["🧀"],name:"Cheesy Potato Gratin",emoji:"🧀",line:"Gooey, golden, and slightly dramatic."},
+  {need:["🧂"],name:"Crispy Salty Fries",emoji:"🍟",line:"Crunch level: legendary."},
+  {need:["🌶️"],name:"Spicy Potato Wedges",emoji:"🌶️",line:"Hot potato! Handle with care."},
+  {need:["🥓"],name:"Bacon Hash Browns",emoji:"🥓",line:"Breakfast’s final boss."},
+  {need:["🍯"],name:"Honey Sweet Spud",emoji:"🍯",line:"Sweet, just like you."},
+  {need:["🥛"],name:"Creamy Potato Soup",emoji:"🍲",line:"A warm hug in a bowl."},
+  {need:["🧈"],name:"Buttery Baked Potato",emoji:"🧈",line:"Simple, perfect, iconic."},
+  {need:["🧄"],name:"Garlic Potato Bites",emoji:"🧄",line:"Vampires hate this one."}],
+ everything:{name:"The Everything Potato",emoji:"🤯",line:"Too many ingredients. Delicious chaos. 10/10."},
+ fallbackDish:{name:"Mystery Spud",emoji:"🥔",line:"Nobody knows what this is. It’s adorable."},
+ catchResults:[{min:0,msg:"Cute try! Potatoes are slippery."},{min:10,msg:"Nice catching, aminaa! 🥔"},{min:20,msg:"Potato champion!! 🏆"},{min:30,msg:"LEGEND. The potatoes bow to you. 👑"}],
+ quiz:{
+  questions:[
+   {q:"Your perfect Saturday?",a:[["Blanket, snacks, zero plans","mashed"],["Out and about, always moving","fries"],["Sweet treats and good vibes","sweet"],["Anything with my favorite people","baked"]]},
+   {q:"Your friends describe you as…",a:[["Soft and comforting","mashed"],["Fun and a little chaotic","fries"],["Sweet, obviously","sweet"],["Warm and dependable","baked"]]},
+   {q:"Pick a snack:",a:[["Warm soup","mashed"],["Chips, always","fries"],["Ice cream","sweet"],["Anything loaded with cheese","baked"]]},
+   {q:"Your texting style?",a:[["Long heartfelt paragraphs","mashed"],["12 memes in a row","fries"],["Voice notes, always","sweet"],["Reply late, but it’s worth it","baked"]]},
+   {q:"Pick a superpower:",a:[["Instant hugs","mashed"],["Teleport to snacks","fries"],["Make anyone smile","sweet"],["Always know what to say","baked"]]}],
+  results:{
+   mashed:{emoji:"🥣",name:"Mashed Potato",desc:"Soft, warm, and the comfort of the whole friend group. People feel better just standing near you."},
+   fries:{emoji:"🍟",name:"Crispy Fries",desc:"Fun, golden, and gone too fast. You’re the reason every hangout becomes a story."},
+   sweet:{emoji:"🍠",name:"Sweet Potato",desc:"Sweet, a little extra, and secretly everyone’s favorite. You’re pure good vibes."},
+   baked:{emoji:"🧀",name:"Loaded Baked Potato",desc:"Warm, generous, and stacked with personality. Everyone wants to sit next to you."}}},
+ special:{
+  title:"For Aminatuuu, with all my heart 💛",
+  paragraphs:["You are genuinely one of the people i'm mot grateful of in my life. Through all the random conversations, Stupid jokes, Little things Vexing and everythin in between, You've become someone i can't imagine not having around guy i love you like madddddddd.","I will go back to the day i first talked to youu, everything happened like magic.","stay exactly as you are!!! you are stuck with me UNFORTUNATELY"],
+  signoff:"With Love always, Your Best Friend 🥔💛"}
+};
+/* ============ END OF CONFIG ============ */
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rnd=a=>a[Math.random()*a.length|0];
+const T=s=>String(s).replaceAll("{name}",CONFIG.herName);
+const potato=h=>`<svg class="potato" viewBox="0 0 200 190" role="img" aria-label="Cute potato"><ellipse cx="100" cy="180" rx="62" ry="8" fill="#8a5a3b" opacity=".15"/><g class="body"><path d="M100 14c50-4 84 38 80 90-4 52-38 74-82 74S18 152 20 100C22 52 52 18 100 14z" fill="#e8b878"/><ellipse cx="64" cy="58" rx="16" ry="7" fill="#f6dba8" transform="rotate(-30 64 58)"/><g fill="#c98f52"><circle cx="150" cy="60" r="3.5"/><circle cx="160" cy="132" r="3"/><circle cx="40" cy="146" r="3"/><circle cx="118" cy="40" r="2.5"/></g><g class="eyes" fill="#4a2f20"><ellipse cx="72" cy="98" rx="8" ry="10"/><ellipse cx="128" cy="98" rx="8" ry="10"/><circle cx="69" cy="94" r="3" fill="#fff"/><circle cx="125" cy="94" r="3" fill="#fff"/></g><g class="blush" fill="#ff9fb5"><ellipse cx="50" cy="122" rx="14" ry="8"/><ellipse cx="150" cy="122" rx="14" ry="8"/></g><path d="M88 120q12 13 24 0" stroke="#4a2f20" stroke-width="4" fill="none" stroke-linecap="round"/>${h?'<path d="M26 120q6 44 62 42M174 120q-6 44-62 42" stroke="#e8b878" stroke-width="16" fill="none" stroke-linecap="round"/><path class="hb" d="M100 176c-46-30-30-58 0-38 30-20 46 8 0 38z" fill="#ff7a9c"/>':''}</g></svg>`;
+function burst(x,y,l=['💖','✨','⭐'],n=8){for(let i=0;i<n;i++){const s=document.createElement('span'),a=Math.random()*6.28,d=40+Math.random()*60;s.className='pf';s.textContent=rnd(l);s.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-40}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),900)}}
+function confetti(n=45){const c=['#ffd9b8','#ffe9a3','#ffc9d6','#c9e0c0','#ff9fb5'];for(let i=0;i<n;i++){const s=document.createElement('i');s.className='cf';s.style.cssText=`left:${Math.random()*100}vw;background:${rnd(c)};--r:${Math.random()*720-360}deg;--x:${Math.random()*120-60}px;animation-duration:${1.6+Math.random()*1.4}s;animation-delay:${Math.random()*.4}s`;document.body.appendChild(s);setTimeout(()=>s.remove(),3800)}}
+function pop(el,html){el.innerHTML=html;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+
+/* setup */
+$('#app').innerHTML=T($('#app').innerHTML);
+$('#wline').textContent=T(CONFIG.welcomeLine);
+$$('[data-m]').forEach(e=>e.innerHTML=potato(e.dataset.m=='hug'));
+for(let i=0;i<16;i++){const f=document.createElement('span');f.className='fl';f.textContent=rnd(['💛','⭐','🥔','✨','💖','🌱']);f.style.cssText=`left:${Math.random()*100}%;font-size:${14+Math.random()*16}px;animation-duration:${12+Math.random()*12}s;animation-delay:-${Math.random()*20}s`;$('#bg').appendChild(f)}
+document.addEventListener('pointerdown',e=>{const p=e.target.closest('.potato');if(!p)return;p.classList.remove('sq');void p.parentElement.offsetWidth;p.classList.add('sq');burst(e.clientX,e.clientY);const s=p.closest('section').querySelector('.say');if(s)s.textContent=T(rnd(CONFIG.reactions))});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){burst(e.clientX,e.clientY,['✨','💛'],4);go(g.dataset.go)}});
+
+/* navigation */
+let V=[];try{V=JSON.parse(localStorage.getItem('pw')||'[]')}catch(e){}
+const visited=new Set(V);
+const TT={kitchen:"Potato’s Kitchen 🍳",garden:"Potato’s Garden 🌱",closet:"Dress-Up Closet 👒",surprise:"Surprise Box 🎁",catch:"Catch the Potato 🧺",quiz:"Which Potato Are You?",final:"Special Message 💌"};
+function lock(){const n=CONFIG.unlockAfter-visited.size,b=$('#lock');b.disabled=n>0;b.classList.toggle('pulse',n<=0);b.textContent=n>0?`🔒 Special Message (explore ${n} more place${n>1?'s':''})`:'💌 Open your Special Message'}
+function go(id){stopGame();
+ $$('.screen').forEach(s=>s.classList.toggle('on',s.id==id));
+ $('#top').classList.toggle('hide',id=='welcome');$('#ttl').textContent=TT[id]||'';$('#'+id).scrollTop=0;
+ if(TT[id]&&id!='final'){visited.add(id);try{localStorage.setItem('pw',JSON.stringify([...visited]))}catch(e){}}
+ if(id=='home')lock();
+ if(id=='quiz'){qi=0;tally={};quiz()}
+ if(id=='catch'){$('#cstart').textContent='Start!';$('#cstart').style.display=''}
+ if(id=='final'){const S=CONFIG.special;$('#note').innerHTML=`<h2>${T(S.title)}</h2>`+S.paragraphs.map((p,i)=>`<p style="animation-delay:${.5+i*.7}s">${T(p)}</p>`).join('')+`<p class="sig" style="animation-delay:${.5+S.paragraphs.length*.7}s">${T(S.signoff)}</p>`;setTimeout(()=>confetti(60),400)}}
+$('#more').onclick=()=>confetti(70);
+
+/* kitchen */
+const ING=['🧈','🧀','🧂','🥓','🌶️','🧄','🥛','🍯'];let pot=[];
+$('#ings').innerHTML=ING.map(i=>`<button class="btn ing" data-i="${i}">${i}</button>`).join('');
+function dish(){const D=$('#dish');if(!pot.length){D.innerHTML='<p>Tap ingredients to cook Potato! 👩‍🍳</p>';$('#potl').textContent='';return}
+ const d=pot.length>=5?CONFIG.everything:[...CONFIG.dishes].sort((a,b)=>b.need.length-a.need.length).find(d=>d.need.every(n=>pot.includes(n)))||CONFIG.fallbackDish;
+ pop(D,`<div style="font-size:60px">${d.emoji}</div><h3>${d.name}</h3><p>${T(d.line)}</p>`);$('#potl').textContent=pot.join(' ')}
+$('#ings').onclick=e=>{const b=e.target.closest('.ing');if(!b)return;if(!pot.includes(b.dataset.i))pot.push(b.dataset.i);burst(e.clientX,e.clientY,[b.dataset.i,'✨'],6);const p=$('#kitchen .potato');p.classList.remove('sq');void p.offsetWidth;p.classList.add('sq');dish()};
+$('#reset').onclick=()=>{pot=[];dish()};dish();
+
+/* garden */
+const plots=$('#plots');let ci=0,gf=0;
+for(let i=0;i<12;i++)plots.innerHTML+='<button class="plot" aria-label="Garden plot"></button>';
+plots.onclick=e=>{const p=e.target.closest('.plot');if(!p)return;const s=p.dataset.s||'0';
+ if(s=='0'){p.dataset.s='1';p.innerHTML='<b class="gr">🌱</b>';burst(e.clientX,e.clientY,['🌱','✨'],5);setTimeout(()=>{if(p.dataset.s=='1'){p.dataset.s='2';p.innerHTML='<b class="gr rd">🥔</b>'}},1100)}
+ else if(s=='2'){p.dataset.s='3';p.innerHTML='<b class="gr">🌸</b>';const C=CONFIG.compliments;gf=Math.min(gf+1,C.length);pop($('#gcomp'),T(C[ci++%C.length])+`<br><small>💛 ${gf}/${C.length} found</small>`);burst(e.clientX,e.clientY,['💖','✨','🥔'],9)}
+ else if(s=='3'){p.dataset.s='0';p.innerHTML=''}};
+
+/* closet */
+const CL=CONFIG.closet;let worn={};const SL=['head','face','neck'];
+$('#items').innerHTML=CL.map((c,i)=>`<button class="btn ing" data-i="${i}">${c.e}</button>`).join('');
+function paint(s){const i=worn[s],el=$('#s-'+s);if(i==null)el.innerHTML='';else pop(el,CL[i].e)}
+function mark(){$$('#items .ing').forEach((b,i)=>b.classList.toggle('on',worn[CL[i].slot]===i))}
+$('#items').onclick=e=>{const b=e.target.closest('.ing');if(!b)return;const i=+b.dataset.i,s=CL[i].slot;worn[s]=worn[s]===i?null:i;paint(s);mark();burst(e.clientX,e.clientY,['✨','💖'],6);if(worn[s]===i)$('#closet .say').textContent=T(CL[i].line)};
+$('#rand').onclick=e=>{worn={};SL.forEach(s=>{const o=CL.map((c,i)=>i).filter(i=>CL[i].slot==s);if(Math.random()<.75)worn[s]=rnd(o);paint(s)});mark();burst(e.clientX,e.clientY,['🎀','✨','💖'],8);$('#closet .say').textContent=T('Ta-da! Fashion icon {name}! 💅')};
+$('#clr').onclick=()=>{worn={};SL.forEach(paint);mark();$('#closet .say').textContent='Back to my natural look 🥔'};
+
+/* surprise */
+function say(t,e){const b=$('#sbox');b.style.display='block';pop(b,T(t));burst(e.clientX,e.clientY,['🥠','✨','💖'],8)}
+$('#fortune').onclick=e=>say('🥠 '+rnd(CONFIG.fortunes),e);
+$('#sad').onclick=e=>say(rnd(CONFIG.sadMessages),e);
+
+/* catch game */
+let cT,cS,score=0,left=30,run=false;
+function stopGame(){clearInterval(cT);clearInterval(cS);run=false;$$('.sp').forEach(s=>s.remove())}
+function end(){const R=CONFIG.catchResults.filter(r=>score>=r.min).pop();stopGame();$('#catch .say').textContent=T(R.msg)+` (Score: ${score})`;$('#cstart').textContent='Play again 🔁';$('#cstart').style.display='';if(score>=10)confetti()}
+$('#cstart').onclick=()=>{stopGame();score=0;left=30;run=true;$('#sc').textContent=0;$('#tm').textContent=30;$('#cstart').style.display='none';$('#catch .say').textContent='Catch them all! 🧺';const A=$('#arena');
+ cS=setInterval(()=>{const s=document.createElement('button'),sw=Math.random()<.12;s.className='sp';s.textContent=sw?'🍠':'🥔';s.dataset.p=sw?3:1;s.style.cssText=`left:${4+Math.random()*76}%;--h:${A.clientHeight};animation-duration:${2.4+Math.random()*1.4}s`;s.addEventListener('animationend',()=>s.remove());A.appendChild(s)},650);
+ cT=setInterval(()=>{$('#tm').textContent=--left;if(left<=0)end()},1000)};
+$('#arena').addEventListener('pointerdown',e=>{const s=e.target.closest('.sp');if(!s||!run)return;score+=+s.dataset.p;$('#sc').textContent=score;burst(e.clientX,e.clientY,['✨','💛'],5);s.remove();const p=$('.cm .potato');p.classList.remove('sq');void p.offsetWidth;p.classList.add('sq')});
+
+/* quiz */
+let qi=0,tally={};
+function quiz(){const Q=CONFIG.quiz.questions,B=$('#qbox');
+ if(qi>=Q.length){const k=Object.keys(tally).sort((a,b)=>tally[b]-tally[a])[0],r=CONFIG.quiz.results[k];pop(B,`<div class="card"><div style="font-size:70px">${r.emoji}</div><h2>You’re ${r.name}!</h2><p>${T(r.desc)}</p></div><button class="btn pink" id="qre">Take it again 🔁</button>`);confetti();$('#qre').onclick=()=>{qi=0;tally={};quiz()};return}
+ const q=Q[qi];B.innerHTML=`<p>Question ${qi+1} of ${Q.length}</p><div class="card"><h3>${T(q.q)}</h3></div>`+q.a.map(a=>`<button class="btn peach ans" data-k="${a[1]}">${a[0]}</button>`).join('')}
+$('#qbox').onclick=e=>{const b=e.target.closest('.ans');if(!b)return;tally[b.dataset.k]=(tally[b.dataset.k]||0)+1;burst(e.clientX,e.clientY,['✨','💛'],5);qi++;quiz()};
+</script>
+</body></html>
